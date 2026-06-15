@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alvi Chowdhury: Filmmaker &amp; Advertising Creative</title>
+  <meta name="description" content="Portfolio of Alvi Chowdhury, an AI Data Trainer turned filmmaker and advertising creative." />
+
+  <!-- Fonts: Fraunces (display), Inter (body), Space Mono (labels/numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Film grain overlay (Cinema mode) -->
+  <div class="grain" aria-hidden="true"></div>
+  <!-- Scanline overlay (AI Lab mode) -->
+  <div class="scan" aria-hidden="true"></div>
+  <!-- Animated node network (AI Lab mode background) -->
+  <canvas id="aiNetwork" class="ai-network" aria-hidden="true"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="#hero" class="logo"><span class="hover-fx">AC</span><span class="logo-dot">.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about" class="hover-fx">About</a>
+      <a href="#featured-section" class="hover-fx">
+        <span class="theme-cinema">Featured</span><span class="theme-ai">Trained</span>
+      </a>
+      <a href="#experience" class="hover-fx">
+        <span class="theme-cinema">Scenes</span><span class="theme-ai">Logs</span>
+      </a>
+      <a href="#skills" class="hover-fx">
+        <span class="theme-cinema">Skills</span><span class="theme-ai">Stack</span>
+      </a>
+      <a href="#photography-section" class="hover-fx">
+        <span class="theme-cinema">Photography</span><span class="theme-ai">Lab</span>
+      </a>
+      <a href="#contact" class="hover-fx">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Cinema / AI Lab theme toggle -->
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle Cinema and AI Lab mode">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="theme-toggle-label" id="themeLabel">CINEMA</span>
+      </button>
+
+      <!-- Mobile menu button -->
+      <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="hero">
+    <div class="hero-grid">
+      <div class="hero-inner">
+
+        <div class="rec-badge">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span class="theme-cinema">ON SET AND TRANSITIONING TO ADVERTISING</span>
+          <span class="theme-ai">ONLINE AND TRAINING ADVERTISING READY MODELS</span>
+        </div>
+
+        <p class="eyebrow">PORTFOLIO</p>
+
+        <h1 class="hero-title">
+          <span class="line line-1">I train machines to think.</span>
+          <span class="line line-2">I direct people to <em class="hover-fx">feel</em>.</span>
+        </h1>
+
+        <p class="hero-sub">
+          I'm <strong>Alvi Chowdhury</strong>, an AI Data Trainer by profession, and a filmmaker
+          &amp; advertising creative by calling. This site is the bridge between the two:
+          one frame, one prompt, one project at a time.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#featured-section" class="btn btn-primary">See the work</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- "AI Core", interactive visual, comes alive in AI Lab mode -->
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="ai-core">
+          <div class="core-ring ring-1"></div>
+          <div class="core-ring ring-2"></div>
+          <div class="core-ring ring-3"></div>
+          <div class="core-glow"></div>
+          <div class="core-object">
+            <!-- Cinema: a lens with a moving specular highlight, follows the cursor -->
+            <div class="core-lens theme-cinema">
+              <div class="lens-highlight"></div>
+            </div>
+            <!-- AI Lab: a small robot face, eyes track the cursor -->
+            <div class="robot-face theme-ai">
+              <div class="robot-eye"><div class="robot-pupil"></div></div>
+              <div class="robot-eye"><div class="robot-pupil"></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="core-readout" id="coreReadout">REC TAKE 01</p>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ===== AI LAB MINI-GAME ===== -->
+  <section id="game" class="section game theme-ai">
+    <div class="section-head reveal">
+      <p class="eyebrow">SYSTEM CHECK</p>
+      <h2><span class="hover-fx">Pilot the core.</span></h2>
+      <p class="section-note">Move your mouse to steer. Avoid the red anomalies.</p>
+    </div>
+
+    <div class="game-wrap reveal">
+      <canvas id="gameCanvas" class="game-canvas"></canvas>
+      <div class="game-overlay" id="gameOverlay">
+        <button id="gameStart" class="btn btn-primary">Start</button>
+        <p class="game-status" id="gameStatus"></p>
+      </div>
+      <p class="game-score" id="gameScore" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section about">
+    <div class="section-head reveal">
+      <p class="eyebrow">
+        <span class="theme-cinema">DIRECTOR'S NOTE</span>
+        <span class="theme-ai">TRAINING LOG</span>
+      </p>
+      <h2>From training language models<br />to directing scenes.</h2>
+    </div>
+
+    <div class="about-grid">
+      <p class="about-text reveal">
+        I studied Advertising at Independent University, Bangladesh, but my career started
+        on a film set as an assistant director, long before it took a detour into AI.
+        For the past few years, I've worked as an <strong>AI Data Trainer</strong> at
+        Invisible Technologies and Verity Labs, training and evaluating the language and
+        generative video models behind today's leading AI assistants.
+      </p>
+
+      <p class="about-text reveal theme-cinema">
+        Underneath the job titles, the thread has always been the same: understanding how
+        people respond to stories, words, and images, and shaping them with intention.
+        I'm now turning that back toward advertising and filmmaking, with one of my films
+        recently selected for <strong>Rickshaw Film Festival 2026</strong>. Next stop:
+        an <strong>MA in Data Communication &amp; AI at the University of Westminster</strong>,
+        bringing both sides of my work into one practice.
+      </p>
+
+      <p class="about-text reveal theme-ai">
+        On the AI side, that same instinct shows up as careful, structured judgment:
+        writing and refining prompts, evaluating model outputs against rubrics, and
+        running RLHF annotation that shapes how today's AI assistants actually respond.
+        I've also onboarded and mentored new trainers along the way. Next stop:
+        an <strong>MA in Data Communication &amp; AI at the University of Westminster</strong>,
+        formalising the data side of a creative and technical practice.
+      </p>
+    </div>
+
+    <!-- Stat bento, Cinema -->
+    <div class="bento stat-bento reveal theme-cinema">
+      <div class="bento-cell">
+        <span class="stat-number">10/10</span>
+        <span class="stat-label">Indie Film</span>
+      </div>
+      <div class="bento-cell">
+        <span class="stat-number">9/10</span>
+        <span class="stat-label">Content Creation</span>
+      </div>
+      <div class="bento-cell">
+        <span class="stat-number">8/10</span>
+        <span class="stat-label">Presentation</span>
+      </div>
+      <div class="bento-cell bento-cell--wide">
+        <span class="stat-number">2026</span>
+        <span class="stat-label">Official Selection, Rickshaw Film Festival</span>
+      </div>
+    </div>
+
+    <!-- Stat bento, AI Lab -->
+    <div class="bento stat-bento reveal theme-ai">
+      <div class="bento-cell">
+        <span class="stat-number">10/10</span>
+        <span class="stat-label">Prompt Creation</span>
+      </div>
+      <div class="bento-cell">
+        <span class="stat-number">8/10</span>
+        <span class="stat-label">Project Management</span>
+      </div>
+      <div class="bento-cell">
+        <span class="stat-number">RLHF</span>
+        <span class="stat-label">Annotation &amp; Evaluation</span>
+      </div>
+      <div class="bento-cell bento-cell--wide">
+        <span class="stat-number">2022 to Present</span>
+        <span class="stat-label">Training NLP &amp; generative models for leading AI assistants</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED WORK ===== -->
+  <div id="featured-section">
+
+  <!-- Cinema: film showcase -->
+  <section id="featured" class="section featured theme-cinema">
+    <div class="section-head reveal">
+      <p class="eyebrow">FEATURED</p>
+      <h2>Now showing.</h2>
+    </div>
+
+    <div class="featured-card reveal">
+      <div class="featured-media">
+        <!--
+          VIDEO EMBED, pick ONE of the options below:
+
+          OPTION A (recommended): YouTube, set to "Unlisted"
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+              title="Your Film Title" loading="lazy" allowfullscreen></iframe>
+          </div>
+
+          OPTION B: Vimeo
+          <div class="video-embed">
+            <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
+              title="Your Film Title" loading="lazy" allowfullscreen></iframe>
+          </div>
+
+          OPTION C: Google Drive (set sharing to "Anyone with the link can view")
+          <div class="video-embed">
+            <iframe src="https://drive.google.com/file/d/YOUR_FILE_ID/preview"
+              title="Your Film Title" allow="autoplay"></iframe>
+          </div>
+        -->
+        <div class="media-placeholder">
+          <span>Add film still, poster, or video embed here</span>
+        </div>
+        <span class="featured-tag">Official Selection</span>
+      </div>
+
+      <div class="featured-info">
+        <p class="eyebrow">RICKSHAW FILM FESTIVAL 2026</p>
+        <h3>[ Your Film Title ]</h3>
+        <p>
+          A short description of your film goes here: what it's about, the role you
+          played (writer / director / editor), and what it explores. Keep it punchy:
+          two or three sentences is plenty.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-ghost btn-small">Watch trailer →</a>
+          <a href="#" class="btn btn-ghost btn-small">Watch on Drive</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Lab: company / model showcase -->
+  <section id="featured-ai" class="section featured-ai theme-ai">
+    <div class="section-head reveal">
+      <p class="eyebrow">DEPLOYED IN</p>
+      <h2>Systems I've helped train.</h2>
+      <p class="section-note">
+        <!-- TODO: confirm which of these you can name publicly, remove or replace the rest -->
+        Models and assistants I've contributed training and evaluation data to.
+      </p>
+    </div>
+
+    <div class="company-grid reveal">
+      <a class="company-card reveal-img" href="#"><span>[ Company 1 ]</span></a>
+      <a class="company-card reveal-img" href="#"><span>[ Company 2 ]</span></a>
+      <a class="company-card reveal-img" href="#"><span>[ Company 3 ]</span></a>
+      <a class="company-card reveal-img" href="#"><span>[ Company 4 ]</span></a>
+      <a class="company-card reveal-img" href="#"><span>[ Company 5 ]</span></a>
+    </div>
+  </section>
+
+  </div><!-- /#featured-section -->
+
+  <!-- ===== EXPERIENCE / SCENES ===== -->
+  <section id="experience" class="section experience">
+    <div class="section-head reveal">
+      <p class="eyebrow">
+        <span class="theme-cinema">CAREER REEL</span>
+        <span class="theme-ai">TRAINING LOG</span>
+      </p>
+      <h2><span class="theme-cinema">Scenes so far.</span><span class="theme-ai">Logs so far.</span></h2>
+      <p class="section-note">Most recent first.</p>
+    </div>
+
+    <ol class="scene-list">
+      <li class="scene reveal">
+        <span class="scene-number">01<span class="scene-now">NOW</span></span>
+        <div class="scene-body">
+          <p class="scene-meta">2025 to Present · Remote / Contractual</p>
+          <h3>Generative AI Data Trainer, Verity Labs</h3>
+          <p class="theme-cinema">Watch AI generated video the way a critic watches dailies,
+            judging motion, fidelity, and whether a generated performance actually
+            feels human.</p>
+          <p class="theme-ai">Annotate and evaluate AI generated video using a rubric based
+            assessment, visual fidelity, motion dynamics, appearance consistency, and
+            speech to visual alignment to support more human aligned generative
+            systems.</p>
+        </div>
+      </li>
+
+      <li class="scene reveal">
+        <span class="scene-number">02</span>
+        <div class="scene-body">
+          <p class="scene-meta">2022 to Present · Remote / Contractual</p>
+          <h3>AI Data Trainer → Advanced AI Data Trainer, Invisible Technologies Inc.</h3>
+          <p class="theme-cinema">Collaborated with creative teams to shape how AI
+            assistants actually sound, tone, pacing, and response style, while
+            mentoring new trainers joining the team.</p>
+          <p class="theme-ai">Train and optimize NLP models for accurate, contextually
+            relevant outputs; evaluate AI agent behaviour in browser environments;
+            mentor new trainers; and refine prompts that continue to shape today's
+            leading AI assistants.</p>
+        </div>
+      </li>
+
+      <li class="scene reveal">
+        <span class="scene-number">03</span>
+        <div class="scene-body">
+          <p class="scene-meta">2021 · Contractual</p>
+          <h3>Data Team Lead, Barikoi</h3>
+          <p>Supervised a team of freelancers and led troubleshooting for
+            recurring data drawbacks, leadership and problem solving that carries
+            into every project since.</p>
+        </div>
+      </li>
+
+      <li class="scene reveal">
+        <span class="scene-number">04</span>
+        <div class="scene-body">
+          <p class="scene-meta">2020 to 2022 · Contractual</p>
+          <h3>AI Apprentice, Intelligent Machines Ltd.</h3>
+          <p class="theme-cinema">First look at how stories move through different
+            media, annotating audio, image, and video data for some of
+            Bangladesh's largest corporations.</p>
+          <p class="theme-ai">Applied data annotation to optimize AI algorithms for
+            operational efficiency across audio, image, and video platforms for some
+            of Bangladesh's largest corporations.</p>
+        </div>
+      </li>
+
+      <li class="scene reveal">
+        <span class="scene-number">05</span>
+        <div class="scene-body">
+          <p class="scene-meta">2016 to 2020 · Part time</p>
+          <h3>Jr. Business Analyst, Infolytx Bangladesh Ltd.</h3>
+          <p class="theme-cinema">Designed graphics and visual reporting materials
+            alongside core analyst work, an early taste of applied creative design.</p>
+          <p class="theme-ai">Managed HRM systems, annual evaluations, PTO and access
+            systems, plus on demand analysis, reporting, and asset management, early
+            experience structuring data and processes.</p>
+        </div>
+      </li>
+
+      <li class="scene reveal">
+        <span class="scene-number">06</span>
+        <div class="scene-body">
+          <p class="scene-meta">2015 to 2017 · Part time</p>
+          <h3>Assistant Director, MTA Studios</h3>
+          <p class="theme-cinema">Captured and edited video content, and assisted the
+            director in covering two major events, where storytelling and
+            production first clicked.</p>
+          <p class="theme-ai">Behind the scenes coordination on live productions,
+            the process discipline that now shapes how I structure AI training
+            workflows.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="section skills">
+    <div class="section-head reveal">
+      <p class="eyebrow">
+        <span class="theme-cinema">TOOLKIT</span>
+        <span class="theme-ai">STACK</span>
+      </p>
+      <h2>
+        <span class="theme-cinema">What I bring to set.</span>
+        <span class="theme-ai">What I bring to the model.</span>
+      </h2>
+    </div>
+
+    <div class="bento skills-bento reveal">
+
+      <div class="bento-cell bento-cell--wide skill-creative">
+        <h3>Creative</h3>
+        <ul class="tag-list">
+          <li>Storytelling</li>
+          <li>Narrative Design</li>
+          <li>Indie Film</li>
+          <li>Content Creation</li>
+          <li>Digital Advertising</li>
+          <li>UI Design</li>
+        </ul>
+      </div>
+
+      <div class="bento-cell skill-ai">
+        <h3>AI &amp; Data</h3>
+        <ul class="tag-list">
+          <li>Prompt Creation</li>
+          <li>NLP Model Training</li>
+          <li>RLHF Annotation</li>
+          <li>Project Management</li>
+        </ul>
+      </div>
+
+      <div class="bento-cell bento-cell--wide skill-software">
+        <h3>Production Software</h3>
+        <div class="skill-bars">
+          <div class="skill-bar" style="--level: 60%;">
+            <span>Adobe Premiere</span>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-bar" style="--level: 50%;">
+            <span>Adobe Photoshop</span>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-bar" style="--level: 40%;">
+            <span>Illustrator</span>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-cell skill-code">
+        <h3><span class="hover-fx">Code (learning!)</span></h3>
+        <div class="skill-bars">
+          <div class="skill-bar" style="--level: 40%;">
+            <span>HTML</span>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-bar" style="--level: 30%;">
+            <span>CSS</span>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill-bar" style="--level: 50%;">
+            <span>JavaScript</span>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-cell bento-cell--wide skill-leadership">
+        <h3>Leadership &amp; People</h3>
+        <ul class="tag-list">
+          <li>Mentoring &amp; Onboarding</li>
+          <li>Presentation</li>
+          <li>People Person</li>
+          <li>Psychology</li>
+          <li>Google Workspace</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHOTOGRAPHY / PROMPT LAB ===== -->
+  <div id="photography-section">
+
+  <!-- Cinema: photography gallery -->
+  <section id="photography" class="section photography theme-cinema">
+    <div class="section-head reveal">
+      <p class="eyebrow">BEHIND THE LENS</p>
+      <h2>Photography.</h2>
+      <p class="section-note">A few frames, swap these placeholders for your own shots
+        as you add them.</p>
+    </div>
+
+    <div class="bento gallery-bento reveal">
+      <!--
+        HOW TO ADD YOUR PHOTOS:
+        1. Create an "images/" folder inside your project folder (same level as index.html)
+        2. Drop your JPG or WebP photos in there
+        3. Replace the media-placeholder div with:
+             <div class="bento-cell bento-cell--wide gallery-img reveal-img"
+               style="background-image: url('images/your-photo-name.jpg')"></div>
+        4. Use bento-cell--wide for horizontal/landscape shots, plain bento-cell for square or portrait
+      -->
+      <div class="bento-cell bento-cell--wide media-placeholder reveal-img"><span>Landscape photo goes here</span></div>
+      <div class="bento-cell media-placeholder reveal-img"><span>Portrait photo goes here</span></div>
+      <div class="bento-cell media-placeholder reveal-img"><span>Square photo goes here</span></div>
+      <div class="bento-cell bento-cell--wide media-placeholder reveal-img"><span>Landscape photo goes here</span></div>
+      <div class="bento-cell media-placeholder reveal-img"><span>Portrait photo goes here</span></div>
+    </div>
+  </section>
+
+  <!-- AI Lab: Prompt Lab, small interactive demo -->
+  <section id="prompt-lab" class="section prompt-lab theme-ai">
+    <div class="section-head reveal">
+      <p class="eyebrow">PROMPT LAB</p>
+      <h2>Try a quick prompt rewrite.</h2>
+      <p class="section-note">
+        A small client side demo of how I approach prompt structure.
+        This runs entirely in your browser using a simple template, it is not a live model.
+      </p>
+    </div>
+
+    <div class="prompt-lab-wrap reveal">
+      <label for="promptInput">Your rough idea</label>
+      <textarea id="promptInput" rows="3" placeholder="e.g. write something about my new coffee brand"></textarea>
+
+      <button id="promptStructure" class="btn btn-primary">Structure it</button>
+
+      <div class="prompt-output" id="promptOutput" aria-live="polite">
+        <p class="prompt-output-placeholder">Your structured prompt will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /#photography-section -->
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section contact">
+    <div class="section-head reveal">
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2>Let's make something.</h2>
+      <p class="section-note">Open to advertising, film, and creative AI collaborations.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="contact-links">
+        <a href="mailto:chowdhuryalvi07@gmail.com" class="contact-link">
+          <span class="contact-label">Email</span>
+          <span>chowdhuryalvi07@gmail.com</span>
+        </a>
+        <a href="tel:+8801789656003" class="contact-link">
+          <span class="contact-label">Phone</span>
+          <span>+880 178 9656 003</span>
+        </a>
+        <a href="https://linkedin.com/in/alvichowdhury14" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-label">LinkedIn</span>
+          <span>linkedin.com/in/alvichowdhury14</span>
+        </a>
+        <a href="https://instagram.com/mendechu" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-label">Instagram</span>
+          <span>@mendechu</span>
+        </a>
+      </div>
+
+      <!-- Netlify-ready contact form -->
+      <form class="contact-form" name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact" />
+        <label>
+          Name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Alvi Chowdhury, built while learning HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
